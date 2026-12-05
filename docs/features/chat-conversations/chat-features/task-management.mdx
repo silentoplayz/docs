@@ -7,6 +7,12 @@ title: "Task Management"
 
 Task Management gives agentic models a structured way to plan and track multi-step work in a chat. The model can keep a live task list with explicit statuses, so the plan stays visible in the chat.
 
+:::info
+
+This page covers the to-do list a model keeps inside one chat. To track work across chats and people, see [Tasks](./conversation-organization.md#tasks), which live in folders and are turned on with `ENABLE_TASKS`.
+
+:::
+
 ## Why This Matters for Agentic AI
 
 For simple Q&A, a single response is enough. For true agentic workflows (research, debugging, migrations, investigations), models need a reliable execution loop:
@@ -22,14 +28,14 @@ Task lists make that loop visible to the user and reduce failures caused by skip
 
 The model uses two built-in tools to manage the list:
 
-- `create_tasks`: called once at the start of multi-step work to lay out the full checklist.
-- `update_task`: called after finishing each step, to mark a single task by id as `pending`, `in_progress`, `completed`, or `cancelled`.
+- `create_todos`: called once at the start of multi-step work to lay out the full checklist.
+- `update_todo`: called after finishing each step, to mark a single to-do by id as `pending`, `in_progress`, `completed`, or `cancelled`.
 
 Because the list is stored on the chat itself, both tools need a saved chat. In a [temporary chat](/features/chat-conversations/chat-features/url-params#8-temporary-chat-sessions) or a [channel](/features/channels) there is no chat record to write to, so the model plans in plain text.
 
 When these tools are used:
 
-- Tasks are stored at the chat level
+- To-dos are stored on the chat, not in a folder's [Tasks](./conversation-organization.md#tasks)
 - The UI shows progress in-chat (e.g., completed vs total)
 - Status changes are reflected in real time
 
@@ -46,7 +52,7 @@ Task Management is controlled per model in Builtin Tools:
 
 1. Go to **Settings > Models > Edit** (admin section) (or **Workspace > Models** for your own model)
 2. Ensure **Features > Builtin Tools** is enabled
-3. Under builtin categories, keep **Task Management** enabled
+3. Under builtin categories, keep **To-dos** enabled
 
 See [Built-in System Tools](/features/extensibility/plugin/tools#built-in-system-tools-nativeagentic-mode) for tool details.
 
